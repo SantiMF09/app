@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="003-create-proveedores" author="auto">
+        <createTable tableName="proveedores">
+            <column name="id" type="INT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="nombre" type="VARCHAR(45)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="codigo" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <insert tableName="proveedores">
+            <column name="id" valueNumeric="1"/>
+            <column name="nombre" value="Hacendado"/>
+            <column name="codigo" valueNumeric="1234567"/>
+        </insert>
+        <insert tableName="proveedores">
+            <column name="id" valueNumeric="3"/>
+            <column name="nombre" value="Puleva"/>
+            <column name="codigo" valueNumeric="2345678"/>
+        </insert>
+        <insert tableName="proveedores">
+            <column name="id" valueNumeric="4"/>
+            <column name="nombre" value="El Pozo"/>
+            <column name="codigo" valueNumeric="3456789"/>
+        </insert>
+        <insert tableName="proveedores">
+            <column name="id" valueNumeric="5"/>
+            <column name="nombre" value="PepsiCo"/>
+            <column name="codigo" valueNumeric="4567890"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

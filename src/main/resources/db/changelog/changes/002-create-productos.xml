@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="002-create-productos" author="auto">
+        <createTable tableName="productos">
+            <column name="id" type="INT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="nombre" type="VARCHAR(45)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="codigo" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <insert tableName="productos">
+            <column name="id" valueNumeric="1"/>
+            <column name="nombre" value="Galletas"/>
+            <column name="codigo" valueNumeric="32741"/>
+        </insert>
+        <insert tableName="productos">
+            <column name="id" valueNumeric="2"/>
+            <column name="nombre" value="Leche"/>
+            <column name="codigo" valueNumeric="91852"/>
+        </insert>
+        <insert tableName="productos">
+            <column name="id" valueNumeric="3"/>
+            <column name="nombre" value="Chacina"/>
+            <column name="codigo" valueNumeric="60437"/>
+        </insert>
+        <insert tableName="productos">
+            <column name="id" valueNumeric="4"/>
+            <column name="nombre" value="Refresco"/>
+            <column name="codigo" valueNumeric="75109"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
