@@ -3,12 +3,13 @@ package com.example.mercado.app.controllers;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.mercado.app.entities.Proveedor;
+import com.example.mercado.app.dto.ProveedorDTO;
 import com.example.mercado.app.services.proveedor.ProveedorService;
 
 import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 
 @RestController
@@ -22,24 +23,24 @@ public class ProveedorController {
     }
 
     @GetMapping
-    public List<Proveedor> getAll() {
+    public List<ProveedorDTO> getAll() {
         return proveedorService.findAll();
     }
     
     @GetMapping("/{id}")
-    public Proveedor getById(Long id) {
+    public ProveedorDTO getById(@PathVariable Long id) {
         return proveedorService.findById(id);
     }
 
-    public Proveedor create(Proveedor proveedor) {
+    public ProveedorDTO create(ProveedorDTO proveedor) {
         return proveedorService.save(proveedor);
     }
 
-    public Proveedor update(Proveedor proveedor) {
+    public ProveedorDTO update(ProveedorDTO proveedor) {
         return proveedorService.update(proveedor);
     }
 
-    public void delete(Long id) {
+    public void delete(@PathVariable Long id) {
         proveedorService.deleteById(id);
     }
 }

@@ -2,18 +2,18 @@ package com.example.mercado.app.services.proveedor;
 
 import java.util.List;
 
-import com.example.mercado.app.entities.Proveedor;
+import com.example.mercado.app.dto.ProveedorDTO;
 
 public interface ProveedorService {
     
-    Proveedor findById(Long id);
+    ProveedorDTO findById(Long id);
     
-    List<Proveedor> findAll();
+    List<ProveedorDTO> findAll();
     
-    Proveedor save(Proveedor proveedor);
+    ProveedorDTO save(ProveedorDTO proveedor);
     
     void deleteById(Long id);
     
-    Proveedor update(Proveedor proveedor);
+    ProveedorDTO update(ProveedorDTO proveedor);
     
 }

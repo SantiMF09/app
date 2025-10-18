@@ -1,11 +1,13 @@
 package com.example.mercado.app.services.proveedor;
 
+import java.util.ArrayList;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.example.mercado.app.dto.ProveedorDTO;
+import com.example.mercado.app.dto.ProveedorMapper;
 import com.example.mercado.app.entities.Proveedor;
 import com.example.mercado.app.repositories.ProveedorRepo;
 
@@ -13,28 +15,39 @@ import com.example.mercado.app.repositories.ProveedorRepo;
 public class ProveedorServiceImpl implements ProveedorService {
 
     // Aquí se inyectaría el repositorio ProveedorRepo
-    @Autowired
     private ProveedorRepo proveedorRepo;
-    
-    @Override
-    @Transactional(readOnly = true)
-    public Proveedor findById(Long id) {
-        // Implementar lógica aquí
-        return proveedorRepo.findById(id).orElse(null); 
+
+    private ProveedorMapper proveedorMapper;
+
+    public ProveedorServiceImpl(ProveedorRepo proveedorRepo, ProveedorMapper proveedorMapper) {
+        this.proveedorRepo = proveedorRepo;
+        this.proveedorMapper = proveedorMapper;
     }
     
     @Override
     @Transactional(readOnly = true)
-    public List<Proveedor> findAll() {
+    public ProveedorDTO findById(Long id) {
         // Implementar lógica aquí
-        return (List<Proveedor>) proveedorRepo.findAll();  
+        return proveedorMapper.toDto(proveedorRepo.findById(id).orElse(new Proveedor())); 
     }
     
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProveedorDTO> findAll() {
+        // Implementar lógica aquí
+        Iterable<Proveedor> proveedores = proveedorRepo.findAll();
+        List<ProveedorDTO> proveedorDTOs  = new ArrayList<>();
+
+        for (Proveedor proveedor : proveedores) {
+            proveedorDTOs.add(proveedorMapper.toDto(proveedor));
+        }
+        return proveedorDTOs;
+    }
     @Override
     @Transactional
-    public Proveedor save(Proveedor proveedor) {
+    public ProveedorDTO save(ProveedorDTO proveedor) {
         // Implementar lógica aquí
-        return proveedorRepo.save(proveedor);
+        return proveedorMapper.toDto(proveedorRepo.save(proveedorMapper.toEntity(proveedor)));
     }
     
     @Override
@@ -46,10 +59,10 @@ public class ProveedorServiceImpl implements ProveedorService {
     
     @Override
     @Transactional
-    public Proveedor update(Proveedor proveedor) {
+    public ProveedorDTO update(ProveedorDTO proveedor) {
         // Implementar lógica aquí
         if (proveedorRepo.existsById(proveedor.getId())) {
-            return proveedorRepo.save(proveedor);
+            return proveedorMapper.toDto(proveedorRepo.save(proveedorMapper.toEntity(proveedor)));
         }
         return null; // O lanzar una excepción si no existe
     }

@@ -2,18 +2,18 @@ package com.example.mercado.app.services.destino;
 
 import java.util.List;
 
-import com.example.mercado.app.entities.Destino;
+import com.example.mercado.app.dto.DestinoDTO;
 
 public interface DestinoService {
     
-    Destino findById(Long id);
+    DestinoDTO findById(Long id);
     
-    List<Destino> findAll();
+    List<DestinoDTO> findAll();
     
-    Destino save(Destino destino);
+    DestinoDTO save(DestinoDTO destino);
     
     void deleteById(Long id);
     
-    Destino update(Destino destino);
+    DestinoDTO update(DestinoDTO destino);
     
 }

@@ -2,18 +2,19 @@ package com.example.mercado.app.services.producto;
 
 import java.util.List;
 
-import com.example.mercado.app.entities.Producto;
+import com.example.mercado.app.dto.ProductoDTO;
+
 
 public interface ProductoService {
 
-    Producto findById(Long id);
+    ProductoDTO findById(Long id);
     
-    List<Producto> findAll();
+    List<ProductoDTO> findAll();
     
-    Producto save(Producto producto);
+    ProductoDTO save(ProductoDTO producto);
     
     void deleteById(Long id);
     
-    Producto update(Producto producto);
+    ProductoDTO update(ProductoDTO producto);
     
 } 
